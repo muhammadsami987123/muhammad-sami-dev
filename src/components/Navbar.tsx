@@ -48,7 +48,7 @@ export default function Navbar() {
             <Link href="/" className="group flex items-center gap-3">
               <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-blue-500/40 group-hover:border-blue-600 transition-colors duration-300 shadow-md">
                 <Image
-                  src="/profile1.png"
+                  src="/profile.png"
                   alt="Muhammad Sami"
                   fill
                   className="object-cover transition-transform group-hover:scale-110 duration-500"

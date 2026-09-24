@@ -448,7 +448,7 @@ export default function About() {
               <div className="relative bg-white dark:bg-zinc-900 rounded-3xl sm:rounded-[2rem] overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-xl">
                 <div className="aspect-[4/3] sm:aspect-[4/5] relative bg-zinc-100 dark:bg-zinc-800">
                   <Image
-                    src="/new-profile.png"
+                    src="/profile.png"
                     alt="Muhammad Sami"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -490,7 +490,7 @@ export default function About() {
                       <FiGlobe /> Web CV
                     </a>
                     <a
-                      href="/resume.pdf"
+                      href="/Muhammad_Sami_Resume.pdf"
                       target="_blank"
                       className="flex items-center justify-center gap-2 py-3 border border-zinc-300 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-xl font-bold text-xs transition-all hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.98]"
                     >

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = project.seoDescription ?? project.description;
   // Route directory is `app/Projects/[slug]`, and Next.js paths are case-sensitive.
   const url = `${baseUrl}/Projects/${project.slug}`;
-  const image = project.image ?? '/new-profile.png';
+  const image = project.image ?? '/project-ai-agents.png';
 
   return {
     title,

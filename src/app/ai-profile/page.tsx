@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     siteName: 'Muhammad Sami Portfolio',
     images: [
       {
-        url: '/new-profile.png',
-        width: 1200,
-        height: 630,
+        url: '/profile.png',
+        width: 829,
+        height: 829,
         alt: 'Muhammad Sami — AI Agent Engineer and Full-Stack Developer',
       },
     ],
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: pageTitle,
     description: pageDescription,
-    images: ['/new-profile.png'],
+    images: ['/profile.png'],
   },
   robots: {
     index: true,
@@ -86,7 +86,7 @@ export default function AiProfilePage() {
     description: summary,
     url: SITE_URL,
     mainEntityOfPage: pageUrl,
-    image: `${SITE_URL}/new-profile.png`,
+    image: `${SITE_URL}/profile.png`,
     email: `mailto:${identity.email}`,
     address: {
       '@type': 'PostalAddress',

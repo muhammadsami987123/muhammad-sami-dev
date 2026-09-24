@@ -125,7 +125,7 @@ export default function Hero() {
                   <FiGlobe size={15} /> Web Resume
                 </button>
               </a>
-              <a href="/new-resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <a href="/Muhammad_Sami_Resume.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto h-12 px-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-500 text-zinc-700 dark:text-zinc-300 text-sm font-medium rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap">
                   <FiDownload size={15} /> Resume PDF
                 </button>
@@ -166,7 +166,7 @@ export default function Hero() {
             <div className="relative bg-white dark:bg-zinc-900 rounded-[2.5rem] p-2.5 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
               <div className="relative w-[260px] sm:w-[280px] xl:w-[310px] aspect-[3/4] rounded-[2rem] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <Image
-                  src="/new-profile.png"
+                  src="/profile.png"
                   alt="Muhammad Sami — AI Agent Engineer"
                   fill
                   className="object-cover"

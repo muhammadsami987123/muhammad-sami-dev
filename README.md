@@ -2,11 +2,11 @@
 ### Senior AI Agent Engineer & Full-Stack Architect
 
 <div align="center">
-  <img src="public/profile1.png" alt="Muhammad Sami" width="180" style="border-radius: 50%; border: 3px solid #0077B5; box-shadow: 0 10px 30px rgba(0,119,181,0.2);" />
+  <img src="public/profile.png" alt="Muhammad Sami" width="180" style="border-radius: 50%; border: 3px solid #0077B5; box-shadow: 0 10px 30px rgba(0,119,181,0.2);" />
   
   <br />
 
-  [🌐 **Live Portfolio**](https://muhammad-sami.vercel.app/) • [📄 **Web Resume**](https://muhammad-sami-resume.vercel.app/) • [📥 **PDF Resume**](public/resume.pdf)
+  [🌐 **Live Portfolio**](https://muhammad-sami.vercel.app/) • [📄 **Web Resume**](https://muhammad-sami-resume.vercel.app/) • [📥 **PDF Resume**](public/Muhammad_Sami_Resume.pdf)
   
   <br />
 
@@ -172,7 +172,7 @@ graph LR
     </td>
     <td width="33.33%" align="center" valign="top">
       <a href="https://muhammad-sami-resume.vercel.app/">
-        <img src="public/new_portfile.png" width="100%" style="border-radius:12px;"/>
+        <img src="public/profile.png" width="100%" style="border-radius:12px;"/>
         <br />
         <b>💼 Agentic Portfolio V3</b>
       </a>
@@ -262,6 +262,6 @@ You are free to use, modify, and distribute this software as long as you include
   <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/aqua.png" width="100%">
   <p align="center">
     <b>© 2026 | Muhammad Sami</b> <br />
-    <a href="https://muhammad-sami.vercel.app/">Portfolio Core</a> • <a href="https://muhammad-sami-resume.vercel.app/">Web CV</a> • <a href="public/resume.pdf">Engineering PDF</a>
+    <a href="https://muhammad-sami.vercel.app/">Portfolio Core</a> • <a href="https://muhammad-sami-resume.vercel.app/">Web CV</a> • <a href="public/Muhammad_Sami_Resume.pdf">Engineering PDF</a>
   </p>
 </div>
