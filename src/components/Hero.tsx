@@ -166,10 +166,10 @@ export default function Hero() {
             <div className="relative bg-white dark:bg-zinc-900 rounded-[2.5rem] p-2.5 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
               <div className="relative w-[260px] sm:w-[280px] xl:w-[310px] aspect-[3/4] rounded-[2rem] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <Image
-                  src="/profile.png"
+                  src="/muhammad-sami.png"
                   alt="Muhammad Sami — AI Agent Engineer"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/70 via-transparent to-transparent" />

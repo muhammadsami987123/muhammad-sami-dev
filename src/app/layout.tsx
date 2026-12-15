@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     template: '%s | Muhammad Sami',
   },
   icons: {
-    icon: '/profile.png',
-    shortcut: '/profile.png',
-    apple: '/profile.png',
+    icon: '/muhammad-sami.png',
+    shortcut: '/muhammad-sami.png',
+    apple: '/muhammad-sami.png',
   },
   description: siteDescription,
   keywords: [
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     siteName: 'Muhammad Sami Portfolio',
     images: [
       {
-        url: '/profile.png',
+        url: '/muhammad-sami.png',
         width: 829,
         height: 829,
         alt: 'Muhammad Sami — Forward Deployed Engineer and AI Agent Engineer',
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     creator: '@MSAMIWASEEM1',
-    images: ['/profile.png'],
+    images: ['/muhammad-sami.png'],
   },
   robots: {
     index: true,
@@ -109,7 +109,7 @@ export default function RootLayout({
     description: siteDescription,
     url: siteUrl,
     mainEntityOfPage: `${siteUrl}/ai-profile`,
-    image: `${siteUrl}/profile.png`,
+    image: `${siteUrl}/muhammad-sami.png`,
     email: 'mailto:m.samiwaseem1234@gmail.com',
     address: {
       '@type': 'PostalAddress',

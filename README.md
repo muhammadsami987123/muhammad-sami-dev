@@ -2,7 +2,7 @@
 ### Senior AI Agent Engineer & Full-Stack Architect
 
 <div align="center">
-  <img src="public/profile.png" alt="Muhammad Sami" width="180" style="border-radius: 50%; border: 3px solid #0077B5; box-shadow: 0 10px 30px rgba(0,119,181,0.2);" />
+  <img src="public/muhammad-sami.png" alt="Muhammad Sami" width="180" height="180" style="border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid #0077B5; box-shadow: 0 10px 30px rgba(0,119,181,0.2);" />
   
   <br />
 
@@ -172,7 +172,7 @@ graph LR
     </td>
     <td width="33.33%" align="center" valign="top">
       <a href="https://muhammad-sami-resume.vercel.app/">
-        <img src="public/profile.png" width="100%" style="border-radius:12px;"/>
+        <img src="public/muhammad-sami.png" width="100%" style="border-radius:12px;"/>
         <br />
         <b>💼 Agentic Portfolio V3</b>
       </a>

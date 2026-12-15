@@ -34,10 +34,10 @@ export default function Footer() {
             <Link href="/" className="group flex items-center gap-3">
               <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-blue-500/40 shadow-md transition-transform group-hover:scale-105 duration-300">
                 <Image
-                  src="/profile.png"
+                  src="/muhammad-sami.png"
                   alt="Muhammad Sami"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
               <div className="flex flex-col">
