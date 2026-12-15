@@ -18,11 +18,9 @@ const roles = [
 ];
 
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    setMounted(true);
     const interval = setInterval(() => {
       setRoleIndex((p) => (p + 1) % roles.length);
     }, 2800);
@@ -35,8 +33,6 @@ export default function Hero() {
     { icon: <FiTwitter size={18} />,  url: 'https://x.com/MSAMIWASEEM1',                                       label: 'X'        },
     { icon: <FiMail size={18} />,     url: 'mailto:m.samiwaseem1234@gmail.com',                                 label: 'Email'    },
   ];
-
-  if (!mounted) return null;
 
   return (
     <Background showExtraGradients className="min-h-screen flex items-center overflow-hidden">
@@ -167,8 +163,9 @@ export default function Hero() {
               <div className="relative w-[260px] sm:w-[280px] xl:w-[310px] aspect-[3/4] rounded-[2rem] overflow-hidden bg-zinc-100 dark:bg-zinc-800">
                 <Image
                   src="/muhammad-sami.png"
-                  alt="Muhammad Sami — AI Agent Engineer"
+                  alt="Muhammad Sami — Forward Deployed Engineer and AI Agent Engineer"
                   fill
+                  unoptimized
                   className="object-cover object-top"
                   priority
                 />

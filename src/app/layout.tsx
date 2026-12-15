@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { PROFILE_IMAGE } from '@/data/ai-profile';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
     template: '%s | Muhammad Sami',
   },
   icons: {
-    icon: '/muhammad-sami.png',
-    shortcut: '/muhammad-sami.png',
-    apple: '/muhammad-sami.png',
+    icon: PROFILE_IMAGE.path,
+    shortcut: PROFILE_IMAGE.path,
+    apple: PROFILE_IMAGE.path,
   },
   description: siteDescription,
   keywords: [
@@ -58,15 +59,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
+    siteName: 'Muhammad Sami Portfolio',
     title: siteTitle,
     description: siteDescription,
-    siteName: 'Muhammad Sami Portfolio',
     images: [
       {
-        url: '/muhammad-sami.png',
-        width: 829,
-        height: 829,
-        alt: 'Muhammad Sami — Forward Deployed Engineer and AI Agent Engineer',
+        url: PROFILE_IMAGE.url,
+        width: PROFILE_IMAGE.width,
+        height: PROFILE_IMAGE.height,
+        type: 'image/png',
+        alt: PROFILE_IMAGE.alt,
       },
     ],
   },
@@ -75,7 +77,14 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     creator: '@MSAMIWASEEM1',
-    images: ['/muhammad-sami.png'],
+    images: [
+      {
+        url: PROFILE_IMAGE.url,
+        width: PROFILE_IMAGE.width,
+        height: PROFILE_IMAGE.height,
+        alt: PROFILE_IMAGE.alt,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -109,7 +118,15 @@ export default function RootLayout({
     description: siteDescription,
     url: siteUrl,
     mainEntityOfPage: `${siteUrl}/ai-profile`,
-    image: `${siteUrl}/muhammad-sami.png`,
+    image: {
+      '@type': 'ImageObject',
+      '@id': `${siteUrl}/#profile-image`,
+      url: PROFILE_IMAGE.url,
+      contentUrl: PROFILE_IMAGE.url,
+      width: PROFILE_IMAGE.width,
+      height: PROFILE_IMAGE.height,
+      caption: PROFILE_IMAGE.alt,
+    },
     email: 'mailto:m.samiwaseem1234@gmail.com',
     address: {
       '@type': 'PostalAddress',

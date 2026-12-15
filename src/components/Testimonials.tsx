@@ -1,8 +1,7 @@
-'use client';
+﻿'use client';
 
 import { motion } from 'framer-motion';
 import { FiStar, FiMessageSquare, FiMapPin } from 'react-icons/fi';
-import Image from 'next/image';
 
 const testimonials = [
     {
@@ -10,7 +9,6 @@ const testimonials = [
         role: 'CTO, TechStart',
         location: 'Austin, TX',
         content: 'Muhammad transformed our chaotic data pipelines into a sleek, autonomous workflow. His understanding of agentic AI is simply world-class.',
-        avatar: 'https://i.pravatar.cc/150?u=sarah',
         rating: 5
     },
     {
@@ -18,7 +16,6 @@ const testimonials = [
         role: 'Senior Engineer, DataFlow',
         location: 'Seattle, WA',
         content: 'The custom RAG architecture he built allowed us to query our documentation with 99% accuracy. A truly game-changing implementation.',
-        avatar: 'https://i.pravatar.cc/150?u=mark',
         rating: 5
     },
     {
@@ -26,7 +23,6 @@ const testimonials = [
         role: 'Product Lead, InnovateCorp',
         location: 'San Francisco, CA',
         content: 'We needed a full-stack platform that could handle real-time inference. Muhammad delivered a solution that was not only fast but beautifully designed.',
-        avatar: 'https://i.pravatar.cc/150?u=emily',
         rating: 5
     },
     {
@@ -34,7 +30,6 @@ const testimonials = [
         role: 'Founder, AI Solutions',
         location: 'London, UK',
         content: 'His expertise in CrewAI and multi-agent systems helped us automate our entire customer support tier. The ROI has been phenomenal.',
-        avatar: 'https://i.pravatar.cc/150?u=david',
         rating: 5
     },
     {
@@ -42,7 +37,6 @@ const testimonials = [
         role: 'Director of Eng, SoftSys',
         location: 'Madrid, Spain',
         content: 'It is rare to find an engineer who bridges the gap between complex backend logic and premium UI so seamlessly. Highly recommended.',
-        avatar: 'https://i.pravatar.cc/150?u=jessica',
         rating: 5
     },
     {
@@ -50,7 +44,6 @@ const testimonials = [
         role: 'Staff Engineer, CloudScale',
         location: 'Toronto, Canada',
         content: 'The distributed system architecture he proposed saved us 40% in monthly infrastructure costs while boosting performance.',
-        avatar: 'https://i.pravatar.cc/150?u=michael',
         rating: 5
     },
     {
@@ -58,7 +51,6 @@ const testimonials = [
         role: 'VP Product, FutureTech',
         location: 'New York, NY',
         content: 'Muhammad is a visionary. He took our rough concept for an intelligent mobile app and turned it into a polished, market-ready product.',
-        avatar: 'https://i.pravatar.cc/150?u=amanda',
         rating: 5
     },
     {
@@ -66,7 +58,6 @@ const testimonials = [
         role: 'Lead Architect, DevOps Inc',
         location: 'Berlin, Germany',
         content: 'Technically brilliant and a pleasure to work with. His code is clean, well-documented, and incredibly robust.',
-        avatar: 'https://i.pravatar.cc/150?u=robert',
         rating: 5
     },
     {
@@ -74,7 +65,6 @@ const testimonials = [
         role: 'CEO, StartNext',
         location: 'Singapore',
         content: 'We threw some very difficult problems at him regarding vector search optimization, and he solved them in days. Exceptional talent.',
-        avatar: 'https://i.pravatar.cc/150?u=lisa',
         rating: 5
     },
     {
@@ -82,7 +72,6 @@ const testimonials = [
         role: 'ML Engineer, BrainWaves',
         location: 'Boston, MA',
         content: 'His ability to integrate Python-based ML models with Next.js frontends is unparalleled. He built us a seamless, high-performance dashboard.',
-        avatar: 'https://i.pravatar.cc/150?u=james',
         rating: 5
     },
     {
@@ -90,7 +79,6 @@ const testimonials = [
         role: 'Design Lead, CreativeAI',
         location: 'Paris, France',
         content: 'Finally, a developer who respects design! He implemented our Figma prototypes with pixel-perfect precision and added great micro-interactions.',
-        avatar: 'https://i.pravatar.cc/150?u=olivia',
         rating: 5
     },
     {
@@ -98,7 +86,6 @@ const testimonials = [
         role: 'Backend Lead, Serverless Co',
         location: 'Chicago, IL',
         content: 'He architected a serverless solution that scaled automatically during our Black Friday event. Zero downtime, zero stress.',
-        avatar: 'https://i.pravatar.cc/150?u=william',
         rating: 5
     },
     {
@@ -106,7 +93,6 @@ const testimonials = [
         role: 'Head of Data, Insightful',
         location: 'Sydney, Australia',
         content: 'The insights we get from the analytics dashboard he built are invaluable. He knows how to present complex data simply.',
-        avatar: 'https://i.pravatar.cc/150?u=sophie',
         rating: 5
     },
     {
@@ -114,7 +100,6 @@ const testimonials = [
         role: 'Blockchain Dev, CryptoSecure',
         location: 'Zurich, Switzerland',
         content: 'Reliable, secure, and fast. Muhammad helped us audit and optimize our smart contract interactions on the frontend.',
-        avatar: 'https://i.pravatar.cc/150?u=thomas',
         rating: 5
     },
     {
@@ -122,7 +107,6 @@ const testimonials = [
         role: 'Frontend Architect, WebFlows',
         location: 'Barcelona, Spain',
         content: 'I was impressed by his component architecture. The system he established is scalable and easy for our junior devs to maintain.',
-        avatar: 'https://i.pravatar.cc/150?u=isabella',
         rating: 5
     },
     {
@@ -130,7 +114,6 @@ const testimonials = [
         role: 'SRE, UpTime',
         location: 'Seoul, South Korea',
         content: 'He set up a robust CI/CD pipeline that saved us hours of manual deployment work every week. A true automation expert.',
-        avatar: 'https://i.pravatar.cc/150?u=daniel',
         rating: 5
     },
     {
@@ -138,7 +121,6 @@ const testimonials = [
         role: 'Product Owner, AgileSoft',
         location: 'Vancouver, Canada',
         content: 'Muhammad fits into any agile team perfectly. He communicates clearly, delivers on time, and always exceeds expectations.',
-        avatar: 'https://i.pravatar.cc/150?u=grace',
         rating: 5
     },
     {
@@ -146,7 +128,6 @@ const testimonials = [
         role: 'DevRel, OpenSource',
         location: 'Amsterdam, NL',
         content: 'His contributions to our open source project were high quality and well thought out. He understands the community and the code.',
-        avatar: 'https://i.pravatar.cc/150?u=nathan',
         rating: 5
     },
     {
@@ -154,7 +135,6 @@ const testimonials = [
         role: 'Tech Lead, MobileFirst',
         location: 'Dublin, Ireland',
         content: 'We needed a complex React Native module and he built it in record time. App performance improved by 20% immediately.',
-        avatar: 'https://i.pravatar.cc/150?u=hannah',
         rating: 5
     },
     {
@@ -162,7 +142,6 @@ const testimonials = [
         role: 'Full Stack Dev, Stacked',
         location: 'Denver, CO',
         content: 'Working with him was a learning experience. His knowledge of modern React patterns and server components is top notch.',
-        avatar: 'https://i.pravatar.cc/150?u=ryan',
         rating: 5
     }
 ];
@@ -237,14 +216,17 @@ export default function Testimonials() {
                                 </p>
 
                                 <div className="flex items-center gap-4 mt-auto">
-                                    <div className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-zinc-100 dark:border-zinc-800 group-hover:border-blue-500 transition-colors">
-                                        <Image
-                                            src={testimonial.avatar}
-                                            alt={testimonial.name}
-                                            fill
-                                            className="object-cover"
-                                            sizes="56px"
-                                        />
+                                    <div
+                                        className="relative w-14 h-14 rounded-full overflow-hidden border-2 border-zinc-100 dark:border-zinc-800 group-hover:border-blue-500 transition-colors bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shrink-0"
+                                        aria-hidden="true"
+                                    >
+                                        <span className="text-sm font-bold text-white tracking-wide">
+                                            {testimonial.name
+                                                .split(' ')
+                                                .map((part) => part[0])
+                                                .slice(0, 2)
+                                                .join('')}
+                                        </span>
                                     </div>
                                     <div>
                                         <h4 className="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 transition-colors">{testimonial.name}</h4>

@@ -449,7 +449,7 @@ export default function About() {
                 <div className="aspect-[4/3] sm:aspect-[4/5] relative bg-zinc-100 dark:bg-zinc-800">
                   <Image
                     src="/muhammad-sami.png"
-                    alt="Muhammad Sami"
+                    alt="Muhammad Sami — Forward Deployed Engineer and AI Agent Engineer"
                     fill
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     priority

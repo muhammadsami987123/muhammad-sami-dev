@@ -10,6 +10,15 @@
 
 export const SITE_URL = 'https://muhammad-sami.vercel.app';
 
+/** Canonical identity photograph used across metadata, structured data, and UI. */
+export const PROFILE_IMAGE = {
+  path: '/muhammad-sami.png',
+  url: `${SITE_URL}/muhammad-sami.png`,
+  width: 737,
+  height: 1013,
+  alt: 'Muhammad Sami — Forward Deployed Engineer and AI Agent Engineer',
+} as const;
+
 export const identity = {
   name: 'Muhammad Sami',
   alternateName: 'Muhammad Sami Asghar Mughal',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import {
+  PROFILE_IMAGE,
   SITE_URL,
   biography,
   certifications,
@@ -48,10 +49,11 @@ export const metadata: Metadata = {
     siteName: 'Muhammad Sami Portfolio',
     images: [
       {
-        url: '/muhammad-sami.png',
-        width: 829,
-        height: 829,
-        alt: 'Muhammad Sami — AI Agent Engineer and Full-Stack Developer',
+        url: PROFILE_IMAGE.url,
+        width: PROFILE_IMAGE.width,
+        height: PROFILE_IMAGE.height,
+        type: 'image/png',
+        alt: PROFILE_IMAGE.alt,
       },
     ],
   },
@@ -59,7 +61,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: pageTitle,
     description: pageDescription,
-    images: ['/muhammad-sami.png'],
+    images: [
+      {
+        url: PROFILE_IMAGE.url,
+        width: PROFILE_IMAGE.width,
+        height: PROFILE_IMAGE.height,
+        alt: PROFILE_IMAGE.alt,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -86,7 +95,15 @@ export default function AiProfilePage() {
     description: summary,
     url: SITE_URL,
     mainEntityOfPage: pageUrl,
-    image: `${SITE_URL}/muhammad-sami.png`,
+    image: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#profile-image`,
+      url: PROFILE_IMAGE.url,
+      contentUrl: PROFILE_IMAGE.url,
+      width: PROFILE_IMAGE.width,
+      height: PROFILE_IMAGE.height,
+      caption: PROFILE_IMAGE.alt,
+    },
     email: `mailto:${identity.email}`,
     address: {
       '@type': 'PostalAddress',
@@ -130,6 +147,15 @@ export default function AiProfilePage() {
     name: pageTitle,
     description: pageDescription,
     mainEntity: { '@id': `${SITE_URL}/#person` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#profile-image`,
+      url: PROFILE_IMAGE.url,
+      contentUrl: PROFILE_IMAGE.url,
+      width: PROFILE_IMAGE.width,
+      height: PROFILE_IMAGE.height,
+      caption: PROFILE_IMAGE.alt,
+    },
     isPartOf: {
       '@type': 'WebSite',
       name: 'Muhammad Sami Portfolio',
