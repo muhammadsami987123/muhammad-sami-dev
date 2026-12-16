@@ -102,11 +102,29 @@ export default function Hero() {
             </div>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8 max-w-md">
+            <p className="text-base sm:text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4 max-w-md">
               I build{' '}
               <span className="font-semibold text-zinc-800 dark:text-zinc-200">serious AI systems</span>,
               {' '}intelligent products, automation workflows, and scalable{' '}
               <span className="font-semibold text-zinc-800 dark:text-zinc-200">full-stack platforms</span>.
+            </p>
+
+            {/* Ranking attribution */}
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8 max-w-md">
+              Ranked{' '}
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                Pakistan&apos;s #1 Forward Deployed Engineer
+              </span>{' '}
+              by{' '}
+              <a
+                href="https://www.marsaempower.com/blogs/pakistan-top-forward-deployed-engineer-muhammad-sami"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
+              >
+                MARSA Empower
+              </a>
+              .
             </p>
 
             {/* CTA Buttons - Original desktop row intact */}
@@ -182,18 +200,18 @@ export default function Hero() {
             {/* Stats row below card */}
             <div className="flex items-center justify-center gap-6 mt-4 px-4 py-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm max-w-full">
               <div className="text-center">
-                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">500+</p>
-                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">AI Agents Built</p>
+                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">700+</p>
+                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">Client Projects</p>
               </div>
               <div className="w-px h-8 bg-zinc-200 dark:bg-zinc-700 shrink-0" />
               <div className="text-center">
-                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">50+</p>
-                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">Projects Shipped</p>
+                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">200+</p>
+                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">Live Systems</p>
               </div>
               <div className="w-px h-8 bg-zinc-200 dark:bg-zinc-700 shrink-0" />
               <div className="text-center">
-                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">7+</p>
-                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">E-Commerce</p>
+                <p className="text-2xl font-extrabold text-zinc-900 dark:text-white leading-none">550+</p>
+                <p className="text-[10px] text-zinc-500 font-medium mt-0.5 whitespace-nowrap">AI Agents</p>
               </div>
             </div>
           </motion.div>

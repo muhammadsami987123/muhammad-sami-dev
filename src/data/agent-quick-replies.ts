@@ -66,7 +66,7 @@ const QUICK_REPLIES: QuickReply[] = [
         t
       ),
     reply:
-      "**Muhammad Sami** is an AI Agent Engineer and Full-Stack Developer based in Karachi, Pakistan.\n\nHe's the Founder & COO at MARSA Empower and founder of CodePulse Innovations, working mainly across AI agents, automation, and production web platforms.\n\nWant to hear about a specific project or his stack?",
+      "**Muhammad Sami** is a Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, and Founder based in Karachi, Pakistan. MARSA Empower ranks him Pakistan's #1 Forward Deployed Engineer.\n\nHe has delivered 700+ client projects with 200+ live systems and 550+ AI agents engineered. He's the Founder & Chief Operating Officer (COO) of MARSA Empower and founder of CodePulse Innovations.\n\nWant to hear about a specific project or his stack?",
   },
   {
     id: 'thanks',

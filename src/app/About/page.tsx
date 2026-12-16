@@ -10,7 +10,6 @@ import {
   FiLinkedin,
   FiGithub,
   FiBook,
-  FiCode,
   FiAward,
   FiGlobe,
   FiCpu,
@@ -40,12 +39,28 @@ export default function About() {
           <p className="text-xl font-medium text-zinc-900 dark:text-white leading-relaxed">
             I am a <span className="text-blue-600 dark:text-blue-400">Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, and Founder</span>, focused on building AI agents, automation workflows, and scalable web platforms.
           </p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Ranked{' '}
+            <span className="font-semibold text-zinc-900 dark:text-white">
+              Pakistan&apos;s #1 Forward Deployed Engineer
+            </span>{' '}
+            by{' '}
+            <a
+              href="https://www.marsaempower.com/blogs/pakistan-top-forward-deployed-engineer-muhammad-sami"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
+            >
+              MARSA Empower
+            </a>
+            , based on its published delivery record.
+          </p>
           <div className="space-y-4 text-zinc-600 dark:text-zinc-400">
             <p>
               My professional mission is to turn complex business problems into deployed AI systems: offline and cloud-enabled assistants, automation workflows, agentic products, and full-stack platforms that are useful in the real world.
             </p>
             <p>
-              Having built <span className="font-bold text-zinc-900 dark:text-white">500+ AI agents</span>, shipped <span className="font-bold text-zinc-900 dark:text-white">50+ deployed projects</span>, and delivered <span className="font-bold text-zinc-900 dark:text-white">7+ e-commerce platforms</span>, I specialize in agent architecture, product engineering, technical leadership, and scalable implementation.
+              Having delivered <span className="font-bold text-zinc-900 dark:text-white">700+ client projects</span> with <span className="font-bold text-zinc-900 dark:text-white">200+ live systems in production</span>, engineered <span className="font-bold text-zinc-900 dark:text-white">550+ AI agents</span>, and won <span className="font-bold text-zinc-900 dark:text-white">3/3 hackathons</span> across <span className="font-bold text-zinc-900 dark:text-white">7+ e-commerce platforms</span>, I scope, build, ship, and stay accountable for production systems.
             </p>
             <p>
               I focus on work that proves technical depth: AI agents, automation workflows, full-stack platforms, e-commerce systems, and product experiences that balance clarity, reliability, and execution quality.
@@ -55,10 +70,10 @@ export default function About() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'AI Agents Built', value: '500+', icon: <FiCpu /> },
-            { label: 'Projects Deployed', value: '50+', icon: <FiAward /> },
-            { label: 'E-commerce Platforms', value: '7+', icon: <FiCode /> },
-            { label: 'Founder Roles', value: '2', icon: <FiGlobe /> },
+            { label: 'Client Projects', value: '700+', icon: <FiAward /> },
+            { label: 'Live Systems', value: '200+', icon: <FiGlobe /> },
+            { label: 'AI Agents Engineered', value: '550+', icon: <FiCpu /> },
+            { label: 'Hackathon Wins', value: '3/3', icon: <FiAward /> },
           ].map((stat) => (
             <div key={stat.label} className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-700/50 transition-all hover:border-zinc-200 dark:hover:border-zinc-600 group">
               <div className="text-blue-600 dark:text-blue-400 mb-3 opacity-50 group-hover:opacity-100 transition-opacity">
@@ -167,6 +182,7 @@ export default function About() {
                 title: 'Governor Sindh Initiative for GenAI, Web3, and Metaverse',
                 institution: 'GIAIC',
                 period: 'Feb 2024 – Oct 2026',
+                status: 'Completed',
                 degree: 'Certified Cloud Applied Generative AI Engineer',
                 details: 'Specializing in Generative AI, Web3, Metaverse, and Cloud-Native Technologies.'
               },
@@ -174,6 +190,7 @@ export default function About() {
                 title: 'PIAIC Program',
                 institution: 'PIAIC',
                 period: 'Aug 2024 – Apr 2026',
+                status: 'Completed',
                 degree: 'Certified Cloud Applied Agentic-AI Engineer',
                 details: 'Deep dive into Agentic AI, Cloud infrastructure, and emerging AI frameworks.'
               },
@@ -199,6 +216,14 @@ export default function About() {
                   <p className="text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-tight">{edu.degree}</p>
                   <span className="text-zinc-300 dark:text-zinc-700 md:inline hidden">•</span>
                   <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">{edu.period}</p>
+                  {edu.status && (
+                    <>
+                      <span className="text-zinc-300 dark:text-zinc-700 md:inline hidden">•</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                        {edu.status}
+                      </span>
+                    </>
+                  )}
                 </div>
                 <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">{edu.details}</p>
               </div>
@@ -231,8 +256,8 @@ export default function About() {
             },
             {
               phase: "Phase II: The Growth",
-              title: "500+ Agents & Multi-Agent Systems",
-              details: "Built hundreds of specialized agents across offline assistants, cloud-enabled assistants, automation workflows, and product-facing AI systems.",
+              title: "550+ Agents & Multi-Agent Systems",
+              details: "Engineered 550+ specialized agents across offline assistants, cloud-enabled assistants, automation workflows, and product-facing AI systems.",
               icon: <FiCpu className="text-purple-500" />
             },
             {
@@ -259,17 +284,17 @@ export default function About() {
             <div className="space-y-4">
               <h4 className="text-xl font-bold tracking-tight">The &quot;100 Days of AI Agents&quot; Milestone</h4>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                A pivotal chapter in my journey has been building <span className="text-white font-bold">500+ AI agents</span> while learning where agentic systems create real product value: RAG, tool-calling, workflow automation, context control, and reliable full-stack integration across 50+ deployed projects.
+                A pivotal chapter in my journey has been engineering <span className="text-white font-bold">550+ AI agents</span> while learning where agentic systems create real product value: RAG, tool-calling, workflow automation, context control, and reliable full-stack integration across 700+ client projects and 200+ live systems.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-6">
               <div className="text-center">
-                <p className="text-4xl font-bold tracking-tighter text-blue-400">50+</p>
-                <p className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 mt-2">Projects Deployed</p>
+                <p className="text-4xl font-bold tracking-tighter text-blue-400">700+</p>
+                <p className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 mt-2">Client Projects</p>
               </div>
               <div className="text-center">
-                <p className="text-4xl font-bold tracking-tighter text-purple-400">7+</p>
-                <p className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 mt-2">E-Commerce Platforms</p>
+                <p className="text-4xl font-bold tracking-tighter text-purple-400">200+</p>
+                <p className="text-[10px] uppercase font-bold tracking-widest text-zinc-500 mt-2">Live Systems</p>
               </div>
             </div>
           </div>
@@ -287,17 +312,17 @@ export default function About() {
       <div className="relative space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-10">
         {[
           {
-            title: 'Founder + Chief Operating Officer',
-            company: 'Marsa Empower',
+            title: 'Founder & Chief Operating Officer (COO)',
+            company: 'MARSA Empower',
             period: 'January 2026 – Present',
             location: 'Remote / Global',
             icon: <FiGlobe />,
-            description: 'Leading vision, strategic direction, platform development, digital presence, brand positioning, community growth, engagement, long-term innovation, and expansion strategy for Marsa Empower.',
+            description: "Women's health, safety, and empowerment platform. Sami owns the engineering organization and production surface, leading vision, strategy, platform development, brand positioning, community growth, and expansion. Product areas include Health Hub with specialized AI health assistants and tool calling, Beauty & Glow skin diagnostics, Personal Safety with SOS and guardian features, accounts and subscription tiers, and an admin content studio. The stack includes Next.js 16, TypeScript, Tailwind CSS, Prisma, PostgreSQL (Neon), Clerk, Vercel AI SDK, and OpenAI GPT-4o.",
             highlights: [
-              'Vision and strategic direction',
-              'Platform development and digital presence',
-              'Brand building and positioning',
-              'Community growth and expansion strategy'
+              'Owns the engineering organization and production surface',
+              'Leads vision, strategy, platform development, and brand positioning',
+              'Ships Health Hub, Beauty & Glow, Personal Safety, accounts, and admin content studio',
+              'Drives community growth and expansion strategy'
             ]
           },
           {

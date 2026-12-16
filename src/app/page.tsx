@@ -9,16 +9,20 @@ import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
 import PortfolioAgent from '@/components/PortfolioAgent';
 import Startups from '@/components/Startups';
-import { PROFILE_IMAGE, SITE_URL } from '@/data/ai-profile';
+import {
+  PROFILE_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from '@/data/ai-profile';
 
 const homePageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   '@id': `${SITE_URL}/#webpage`,
   url: SITE_URL,
-  name: 'Muhammad Sami | Forward Deployed Engineer & AI Agent Engineer',
-  description:
-    'Muhammad Sami builds serious AI systems, intelligent products, developer tools, automation workflows, and scalable full-stack platforms. Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, and Founder.',
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   inLanguage: 'en',
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': `${SITE_URL}/#person` },

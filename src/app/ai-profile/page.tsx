@@ -2,10 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import {
+  OFFICIAL_ARTICLE_TITLE,
+  OFFICIAL_ARTICLE_URL,
   PROFILE_IMAGE,
+  RANKING_ATTRIBUTION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
   SITE_URL,
   biography,
   certifications,
+  deliveryRecord,
+  education,
   expertise,
   experience,
   faq,
@@ -19,9 +26,8 @@ import { hackathonProjects } from '@/data/hackathon-projects';
 import { projects } from '@/data/projects';
 
 const pageUrl = `${SITE_URL}/ai-profile`;
-const pageTitle = 'Muhammad Sami — Professional Profile, Expertise & Projects';
-const pageDescription =
-  'Structured professional profile of Muhammad Sami: AI Agent Engineer, Full-Stack Developer, and Founder based in Karachi, Pakistan. Verified expertise, technology stack, open-source projects, startups, and contact information.';
+const pageTitle = 'Professional Profile, Expertise & Projects';
+const pageDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -29,24 +35,27 @@ export const metadata: Metadata = {
   alternates: { canonical: pageUrl },
   keywords: [
     'Muhammad Sami',
+    'Muhammad Sami Asghar Mughal',
+    "Pakistan's #1 Forward Deployed Engineer",
     'Muhammad Sami AI',
     'Muhammad Sami AI Engineer',
     'Muhammad Sami Developer',
     'Muhammad Sami Pakistan',
     'Muhammad Sami Karachi',
+    'Forward Deployed Engineer',
     'AI Agent Engineer',
     'Agentic AI',
     'Multi-Agent Systems',
     'Full-Stack Developer',
-    'Marsa Empower',
+    'MARSA Empower',
     'CodePulse Innovations',
   ],
   openGraph: {
     type: 'profile',
     url: pageUrl,
-    title: pageTitle,
+    title: `${pageTitle} | ${identity.name}`,
     description: pageDescription,
-    siteName: 'Muhammad Sami Portfolio',
+    siteName: SITE_NAME,
     images: [
       {
         url: PROFILE_IMAGE.url,
@@ -59,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: pageTitle,
+    title: `${pageTitle} | ${identity.name}`,
     description: pageDescription,
     images: [
       {
@@ -112,31 +121,58 @@ export default function AiProfilePage() {
       addressCountry: identity.location.country,
     },
     sameAs: [
+      identity.profiles.portfolio,
       identity.profiles.github,
       identity.profiles.linkedin,
       identity.profiles.twitter,
-      identity.profiles.portfolio,
+      identity.profiles.webResume,
+      identity.profiles.marsaTeam,
     ],
     worksFor: organizations.map((org) => ({
       '@type': 'Organization',
       name: org.name,
       url: org.url,
+      description: org.description,
     })),
     founder: organizations.map((org) => ({
       '@type': 'Organization',
       name: org.name,
       url: org.url,
     })),
-    knowsAbout: [
-      ...expertise.map((item) => item.area),
-      ...techStack.flatMap((group) => group.items),
-    ],
+    knowsAbout: Array.from(
+      new Set([
+        ...expertise.map((item) => item.area),
+        ...techStack.flatMap((group) => group.items),
+      ])
+    ),
+    alumniOf: education
+      .filter((item) => 'status' in item && item.status === 'Completed')
+      .map((item) => ({
+        '@type': 'EducationalOrganization',
+        name: item.institution,
+        description: item.credential,
+      })),
+    award: hackathonProjects.map((project) => `${project.achievement} — ${project.title}`),
     hasCredential: certifications.map((cert) => ({
       '@type': 'EducationalOccupationalCredential',
       name: cert.name,
       credentialCategory: 'certificate',
       recognizedBy: { '@type': 'Organization', name: cert.issuer },
     })),
+    subjectOf: {
+      '@type': 'Article',
+      '@id': `${OFFICIAL_ARTICLE_URL}#article`,
+      headline: OFFICIAL_ARTICLE_TITLE,
+      url: OFFICIAL_ARTICLE_URL,
+      description: `MARSA Empower-published professional profile and delivery-record ranking of Muhammad Sami. ${RANKING_ATTRIBUTION}`,
+      inLanguage: 'en',
+      about: { '@id': `${SITE_URL}/#person` },
+      publisher: {
+        '@type': 'Organization',
+        name: 'MARSA Empower',
+        url: 'https://www.marsaempower.com/',
+      },
+    },
   };
 
   const profilePageSchema = {
@@ -158,7 +194,8 @@ export default function AiProfilePage() {
     },
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Muhammad Sami Portfolio',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
       url: SITE_URL,
     },
   };
@@ -224,7 +261,47 @@ export default function AiProfilePage() {
             <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-500">
               {identity.location.city}, {identity.location.region}, {identity.location.country}
             </p>
+            <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
+              Ranked{' '}
+              <span className="font-semibold text-zinc-900 dark:text-white">
+                Pakistan&apos;s #1 Forward Deployed Engineer
+              </span>{' '}
+              by{' '}
+              <a
+                href={OFFICIAL_ARTICLE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
+              >
+                MARSA Empower
+              </a>
+              , based on its published delivery record. Read the{' '}
+              <a
+                href={OFFICIAL_ARTICLE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-600 underline underline-offset-4 dark:text-blue-400"
+              >
+                official profile article
+              </a>
+              .
+            </p>
             <p className="mt-6 text-base leading-relaxed">{summary}</p>
+            <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
+              {deliveryRecord.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50"
+                >
+                  <dt className="order-2 mt-1 text-[10px] font-bold uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                    {item.label}
+                  </dt>
+                  <dd className="text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </header>
 
           <section aria-labelledby="biography" className="mt-12">
@@ -312,6 +389,26 @@ export default function AiProfilePage() {
                   {' — '}
                   {role.organization}
                   <span className="text-zinc-500 dark:text-zinc-500"> ({role.period})</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="education" className="mt-12">
+            <h2 id="education" className="text-xl font-bold text-zinc-950 dark:text-white">
+              Education
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {education.map((item) => (
+                <li key={item.institution} className="leading-relaxed">
+                  <span className="font-bold text-zinc-950 dark:text-white">{item.institution}</span>
+                  {' — '}
+                  <span className="text-zinc-600 dark:text-zinc-400">{item.credential}</span>
+                  <span className="text-zinc-500 dark:text-zinc-500">
+                    {' '}
+                    ({item.program}, {item.period}
+                    {'status' in item ? `, ${item.status}` : ''})
+                  </span>
                 </li>
               ))}
             </ul>
@@ -513,6 +610,58 @@ export default function AiProfilePage() {
                     className="break-all text-blue-600 underline underline-offset-4 dark:text-blue-400"
                   >
                     {identity.profiles.linkedin}
+                  </a>
+                </dd>
+              </div>
+              <div className="sm:flex sm:gap-4">
+                <dt className="w-28 shrink-0 font-bold text-zinc-950 dark:text-white">X/Twitter</dt>
+                <dd>
+                  <a
+                    href={identity.profiles.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="text-blue-600 underline underline-offset-4 dark:text-blue-400"
+                  >
+                    {identity.profiles.twitter}
+                  </a>
+                </dd>
+              </div>
+              <div className="sm:flex sm:gap-4">
+                <dt className="w-28 shrink-0 font-bold text-zinc-950 dark:text-white">Web Resume</dt>
+                <dd>
+                  <a
+                    href={identity.profiles.webResume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-blue-600 underline underline-offset-4 dark:text-blue-400"
+                  >
+                    {identity.profiles.webResume}
+                  </a>
+                </dd>
+              </div>
+              <div className="sm:flex sm:gap-4">
+                <dt className="w-28 shrink-0 font-bold text-zinc-950 dark:text-white">MARSA Team</dt>
+                <dd>
+                  <a
+                    href={identity.profiles.marsaTeam}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-blue-600 underline underline-offset-4 dark:text-blue-400"
+                  >
+                    {identity.profiles.marsaTeam}
+                  </a>
+                </dd>
+              </div>
+              <div className="sm:flex sm:gap-4">
+                <dt className="w-28 shrink-0 font-bold text-zinc-950 dark:text-white">Official Profile</dt>
+                <dd>
+                  <a
+                    href={OFFICIAL_ARTICLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-blue-600 underline underline-offset-4 dark:text-blue-400"
+                  >
+                    MARSA Empower profile article
                   </a>
                 </dd>
               </div>

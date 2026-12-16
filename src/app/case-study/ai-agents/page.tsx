@@ -31,7 +31,7 @@ export default function AIAgentsCaseStudy() {
                             100 Days of <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">AI Agents.</span>
                         </h1>
                         <p className="text-xl text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                            An intensive technical journey building 500+ AI agents, focused on multi-agent orchestration, contextual memory, automation workflows, and real-world utility frameworks.
+                            An intensive technical journey that contributed to 550+ AI agents engineered, focused on multi-agent orchestration, contextual memory, automation workflows, and real-world utility frameworks.
                         </p>
                     </div>
                 </motion.div>
@@ -60,10 +60,10 @@ export default function AIAgentsCaseStudy() {
                     className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20"
                 >
                     {[
-                        { label: 'Agents Built', value: '500+', icon: <FiCpu /> },
+                        { label: 'AI Agents Engineered', value: '550+', icon: <FiCpu /> },
                         { label: 'Frameworks Used', value: '12+', icon: <FiCode /> },
                         { label: 'E-Commerce Platforms', value: '7+', icon: <FiTrendingUp /> },
-                        { label: 'Projects Deployed', value: '50+', icon: <FiAward /> },
+                        { label: 'Client Projects', value: '700+', icon: <FiAward /> },
                     ].map((metric, index) => (
                         <div key={index} className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800">
                             <div className="text-blue-600 dark:text-blue-400 mb-3">{metric.icon}</div>
@@ -178,8 +178,8 @@ export default function AIAgentsCaseStudy() {
                                     <p className="text-zinc-300 dark:text-zinc-600 text-sm">E-commerce platforms shipped with modern product workflows</p>
                                 </div>
                                 <div>
-                                    <p className="text-4xl font-bold mb-2">50+</p>
-                                    <p className="text-zinc-300 dark:text-zinc-600 text-sm">Deployed projects across AI, automation, commerce, and full-stack platforms</p>
+                                    <p className="text-4xl font-bold mb-2">700+</p>
+                                    <p className="text-zinc-300 dark:text-zinc-600 text-sm">Client projects delivered, with 200+ systems live in production across AI, automation, commerce, and full-stack platforms</p>
                                 </div>
                             </div>
                         </div>

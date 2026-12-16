@@ -3,13 +3,27 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { PROFILE_IMAGE } from '@/data/ai-profile';
+import {
+  OFFICIAL_ARTICLE_TITLE,
+  OFFICIAL_ARTICLE_URL,
+  PROFILE_IMAGE,
+  RANKING_ATTRIBUTION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  certifications,
+  expertise,
+  identity,
+  organizations,
+  techStack,
+} from '@/data/ai-profile';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const siteUrl = 'https://muhammad-sami.vercel.app';
-const siteTitle = 'Muhammad Sami | Forward Deployed Engineer & AI Agent Engineer';
-const siteDescription = 'Muhammad Sami builds serious AI systems, intelligent products, developer tools, automation workflows, and scalable full-stack platforms. Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, and Founder.';
+const siteUrl = SITE_URL;
+const siteTitle = SITE_TITLE;
+const siteDescription = SITE_DESCRIPTION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,13 +39,20 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     'Muhammad Sami',
+    'Muhammad Sami Asghar Mughal',
+    "Pakistan's #1 Forward Deployed Engineer",
     'Forward Deployed Engineer',
+    'Forward Deployed Engineer Pakistan',
+    'Top Forward Deployed Engineer Pakistan',
+    'Best AI Agent Engineer Pakistan',
     'AI Agent Engineer',
     'Full-Stack Developer',
     'AI Agents',
     'Agentic AI Systems',
     'OpenAI SDK',
+    'OpenAI GPT-4o',
     'Anthropic Claude',
+    'Vercel AI SDK',
     'LangChain',
     'CrewAI',
     'Model Context Protocol',
@@ -42,24 +63,23 @@ export const metadata: Metadata = {
     'Python',
     'Django',
     'PostgreSQL',
+    'Prisma',
+    'Clerk',
     'n8n',
     'Automation Workflows',
     'E-Commerce Platforms',
-    'Marsa Empower',
+    'MARSA Empower',
     'CodePulse Innovations',
     'FolioGenerator',
   ],
-  authors: [{ name: 'Muhammad Sami', url: 'https://github.com/muhammadsami987123' }],
-  creator: 'Muhammad Sami',
-  publisher: 'Muhammad Sami',
-  alternates: {
-    canonical: siteUrl,
-  },
+  authors: [{ name: identity.name, url: identity.profiles.webResume }],
+  creator: identity.name,
+  publisher: identity.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteUrl,
-    siteName: 'Muhammad Sami Portfolio',
+    siteName: SITE_NAME,
     title: siteTitle,
     description: siteDescription,
     images: [
@@ -107,14 +127,21 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const knowsAbout = Array.from(
+    new Set([
+      ...expertise.map((item) => item.area),
+      ...techStack.flatMap((group) => group.items),
+    ])
+  );
+
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     // Stable @id so the ProfilePage at /ai-profile resolves to this same entity.
     '@id': `${siteUrl}/#person`,
-    name: 'Muhammad Sami',
-    alternateName: 'Muhammad Sami Asghar Mughal',
-    jobTitle: 'Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, Founder',
+    name: identity.name,
+    alternateName: identity.alternateName,
+    jobTitle: identity.jobTitle,
     description: siteDescription,
     url: siteUrl,
     mainEntityOfPage: `${siteUrl}/ai-profile`,
@@ -127,60 +154,59 @@ export default function RootLayout({
       height: PROFILE_IMAGE.height,
       caption: PROFILE_IMAGE.alt,
     },
-    email: 'mailto:m.samiwaseem1234@gmail.com',
+    email: `mailto:${identity.email}`,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Karachi',
-      addressRegion: 'Sindh',
-      addressCountry: 'Pakistan',
+      addressLocality: identity.location.city,
+      addressRegion: identity.location.region,
+      addressCountry: identity.location.country,
     },
     sameAs: [
-      'https://github.com/muhammadsami987123',
-      'https://www.linkedin.com/in/muhammad-sami-3aa6102b8/',
-      'https://twitter.com/MSAMIWASEEM1',
+      identity.profiles.portfolio,
+      identity.profiles.github,
+      identity.profiles.linkedin,
+      identity.profiles.twitter,
+      identity.profiles.webResume,
+      identity.profiles.marsaTeam,
     ],
-    worksFor: [
-      {
+    worksFor: organizations.map((org) => ({
+      '@type': 'Organization',
+      name: org.name,
+      url: org.url,
+    })),
+    founder: organizations.map((org) => ({
+      '@type': 'Organization',
+      name: org.name,
+      url: org.url,
+    })),
+    knowsAbout,
+    hasCredential: certifications.map((cert) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: cert.name,
+      credentialCategory: 'certificate',
+      recognizedBy: { '@type': 'Organization', name: cert.issuer },
+    })),
+    subjectOf: {
+      '@type': 'Article',
+      '@id': `${OFFICIAL_ARTICLE_URL}#article`,
+      headline: OFFICIAL_ARTICLE_TITLE,
+      url: OFFICIAL_ARTICLE_URL,
+      description: `MARSA Empower-published professional profile and delivery-record ranking of Muhammad Sami. ${RANKING_ATTRIBUTION}`,
+      inLanguage: 'en',
+      about: { '@id': `${siteUrl}/#person` },
+      publisher: {
         '@type': 'Organization',
-        name: 'Marsa Empower',
-        url: 'https://marsaempower.com/',
+        name: 'MARSA Empower',
+        url: 'https://www.marsaempower.com/',
       },
-      {
-        '@type': 'Organization',
-        name: 'CodePulse Innovations',
-        url: 'https://foliogenerator.com/',
-      },
-    ],
-    knowsAbout: [
-      'AI Agents',
-      'Agentic AI Systems',
-      'Forward Deployed Engineering',
-      'Full-Stack Development',
-      'OpenAI SDK',
-      'Anthropic Claude',
-      'LangChain',
-      'CrewAI',
-      'HuggingFace',
-      'Model Context Protocol',
-      'Prompt & Context Engineering',
-      'n8n',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Python',
-      'Django',
-      'PostgreSQL',
-      'Sanity',
-      'Stripe Integrations',
-      'ShipEngine Integrations',
-    ],
+    },
   };
 
   const websiteSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
-    name: 'Muhammad Sami Portfolio',
+    name: SITE_NAME,
     url: siteUrl,
     description: siteDescription,
     inLanguage: 'en',

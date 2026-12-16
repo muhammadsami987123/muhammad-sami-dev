@@ -6,12 +6,12 @@ import Image from 'next/image';
 
 const ventures = [
   {
-    title: 'Marsa Empower',
-    tagline: 'FOUNDER + CHIEF OPERATING OFFICER',
+    title: 'MARSA Empower',
+    tagline: 'FOUNDER & CHIEF OPERATING OFFICER (COO)',
     description:
-      'Digital platform empowering individuals, ideas, and communities through AI, software, and strategic brand development.',
+      "Women's health, safety, and empowerment platform with AI health assistants, skin diagnostics, personal safety tools, and content studio.",
     logo: '/marsa-logo.png',
-    url: 'https://marsaempower.com/',
+    url: 'https://www.marsaempower.com/',
     accent: 'from-blue-600 to-indigo-600',
     date: 'JAN 2026 – PRESENT',
   },
