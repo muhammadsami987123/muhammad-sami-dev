@@ -37,8 +37,8 @@ export const PROFILE_IMAGE = {
 
 /** 1200x630 social preview card built from the canonical profile photograph and brand identity. */
 export const OG_IMAGE = {
-  path: '/og-image.jpg',
-  url: `${SITE_URL}/og-image.jpg`,
+  path: '/og-preview-1200x630.jpg',
+  url: `${SITE_URL}/og-preview-1200x630.jpg`,
   width: 1200,
   height: 630,
   type: 'image/jpeg',

@@ -220,6 +220,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        {/* Explicit secure image URLs improve compatibility with strict social preview crawlers. */}
+        <meta property="og:image:url" content={OG_IMAGE.url} />
+        <meta property="og:image:secure_url" content={OG_IMAGE.url} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
