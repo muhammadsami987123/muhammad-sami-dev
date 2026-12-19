@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
 import About from '@/app/About/page';
 import Projects from '@/app/Projects/page';
@@ -15,6 +16,12 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from '@/data/ai-profile';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: SITE_URL,
+  },
+};
 
 const homePageSchema = {
   '@context': 'https://schema.org',

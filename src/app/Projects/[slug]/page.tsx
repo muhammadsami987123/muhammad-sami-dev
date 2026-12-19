@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { FiArrowLeft, FiExternalLink, FiGithub, FiLock } from 'react-icons/fi';
 
 import ProjectVisual from '@/components/ProjectVisual';
+import { OG_IMAGE } from '@/data/ai-profile';
 import { getProjectBySlug, projects } from '@/data/projects';
 
 type Props = {
@@ -29,7 +30,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = project.seoDescription ?? project.description;
   // Route directory is `app/Projects/[slug]`, and Next.js paths are case-sensitive.
   const url = `${baseUrl}/Projects/${project.slug}`;
-  const image = project.image ?? '/project-ai-agents.png';
+  const rawImage = project.image ?? OG_IMAGE.path;
+  const image = rawImage.startsWith('http') ? rawImage : `${baseUrl}${rawImage}`;
+  const imageAlt = `${project.title} project visual`;
+  const imageDimensions = project.image
+    ? {}
+    : { width: OG_IMAGE.width, height: OG_IMAGE.height, type: OG_IMAGE.type };
 
   return {
     title,
@@ -41,13 +47,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       siteName: 'Muhammad Sami Portfolio',
-      images: [{ url: image, width: 1200, height: 630, alt: `${project.title} project visual` }],
+      images: [{ url: image, ...imageDimensions, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [image],
+      images: [{ url: image, ...imageDimensions, alt: imageAlt }],
     },
     robots: {
       index: true,

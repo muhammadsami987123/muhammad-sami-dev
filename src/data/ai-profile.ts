@@ -10,8 +10,14 @@
 export const SITE_URL = 'https://muhammad-sami.vercel.app';
 export const SITE_NAME = 'Muhammad Sami Portfolio';
 export const SITE_TITLE = "Muhammad Sami | Pakistan's #1 Forward Deployed Engineer";
+export const PROFESSIONAL_TAGLINE =
+  'Forward Deployed Engineer | AI Agent Engineer & Full-Stack Developer';
 export const SITE_DESCRIPTION =
-  "Muhammad Sami - Forward Deployed Engineer & AI Agent Engineer, ranked Pakistan's #1 by MARSA Empower. 700+ client projects, 200+ live systems, 550+ AI agents.";
+  "Muhammad Sami - Forward Deployed Engineer | AI Agent Engineer & Full-Stack Developer, ranked Pakistan's #1 Forward Deployed Engineer by MARSA Empower. 700+ client projects, 200+ live systems, 550+ AI agents.";
+/** Social preview title, description, and image used by Open Graph and Twitter/X cards. */
+export const OG_TITLE = 'Muhammad Sami';
+export const OG_DESCRIPTION =
+  'Forward Deployed Engineer | AI Agent Engineer & Full-Stack Developer. 700+ client projects, 200+ live systems, 550+ AI agents engineered.';
 
 export const OFFICIAL_ARTICLE_TITLE =
   "Muhammad Sami Asghar Mughal, Pakistan's #1 Forward Deployed Engineer";
@@ -27,6 +33,16 @@ export const PROFILE_IMAGE = {
   width: 737,
   height: 1013,
   alt: 'Muhammad Sami - Forward Deployed Engineer and AI Agent Engineer',
+} as const;
+
+/** 1200x630 social preview card built from the canonical profile photograph and brand identity. */
+export const OG_IMAGE = {
+  path: '/og-image.jpg',
+  url: `${SITE_URL}/og-image.jpg`,
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: `Muhammad Sami - ${PROFESSIONAL_TAGLINE}`,
 } as const;
 
 /** Approved, publicly shareable delivery record. */

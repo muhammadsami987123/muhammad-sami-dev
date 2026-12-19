@@ -1,5 +1,6 @@
 import { hackathonProjects } from '@/data/hackathon-projects';
 import HackathonProjectDetailClient from '@/components/HackathonProjectDetailClient';
+import { SITE_NAME, SITE_URL } from '@/data/ai-profile';
 import { Metadata } from 'next';
 
 type Props = {
@@ -18,13 +19,28 @@ export async function generateMetadata(
     }
   }
 
+  const title = `${project.title} | Muhammad Sami`
+  const url = `${SITE_URL}/hackathon/${project.slug}`
+  const image = project.imageUrl.startsWith('http') ? project.imageUrl : `${SITE_URL}${project.imageUrl}`
+  const imageAlt = `${project.title} project visual`
+
   return {
-    title: `${project.title} | Muhammad Sami`,
+    title,
     description: project.description,
+    alternates: { canonical: url },
     openGraph: {
-      title: project.title,
+      type: 'article',
+      url,
+      siteName: SITE_NAME,
+      title,
       description: project.description,
-      images: [project.imageUrl],
+      images: [{ url: image, alt: imageAlt }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: project.description,
+      images: [{ url: image, alt: imageAlt }],
     },
   }
 }
