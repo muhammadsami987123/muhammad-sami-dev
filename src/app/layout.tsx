@@ -124,6 +124,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: 'ArmMNJtXDCnwE3FnPfGPmvfy2_YOHpKduJcKVmy7g_I',
+    other: {
+      'msvalidate.01': 'B1E56D9E9A083625FCB08780A05A66C1',
+    },
   },
 };
 
