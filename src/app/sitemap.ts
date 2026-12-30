@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 
 import { hackathonProjects } from '@/data/hackathon-projects'
+import { PROFILE_IMAGE } from '@/data/ai-profile'
 import { projects } from '@/data/projects'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: now,
             changeFrequency: 'weekly' as const,
             priority: 1,
+            images: [PROFILE_IMAGE.url],
         },
         {
             // Structured knowledge profile for search engines and AI systems.
@@ -20,12 +22,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
             lastModified: now,
             changeFrequency: 'monthly' as const,
             priority: 0.95,
+            images: [PROFILE_IMAGE.url],
         },
         {
             url: `${baseUrl}/About`,
             lastModified: now,
             changeFrequency: 'monthly' as const,
             priority: 0.9,
+            images: [PROFILE_IMAGE.url],
         },
         {
             url: `${baseUrl}/Projects`,

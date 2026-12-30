@@ -41,6 +41,7 @@ const homePageSchema = {
     contentUrl: PROFILE_IMAGE.url,
     width: PROFILE_IMAGE.width,
     height: PROFILE_IMAGE.height,
+    encodingFormat: 'image/png',
     caption: PROFILE_IMAGE.alt,
   },
 };

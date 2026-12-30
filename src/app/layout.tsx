@@ -16,11 +16,13 @@ import {
   SITE_TITLE,
   SITE_URL,
   certifications,
+  education,
   expertise,
   identity,
   organizations,
   techStack,
 } from '@/data/ai-profile';
+import { hackathonProjects } from '@/data/hackathon-projects';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -155,6 +157,7 @@ export default function RootLayout({
       contentUrl: PROFILE_IMAGE.url,
       width: PROFILE_IMAGE.width,
       height: PROFILE_IMAGE.height,
+      encodingFormat: 'image/png',
       caption: PROFILE_IMAGE.alt,
     },
     email: `mailto:${identity.email}`,
@@ -164,8 +167,9 @@ export default function RootLayout({
       addressRegion: identity.location.region,
       addressCountry: identity.location.country,
     },
+    // The portfolio URL is already declared in `url`; listing it in `sameAs`
+    // is self-referential, so only external profiles belong here.
     sameAs: [
-      identity.profiles.portfolio,
       identity.profiles.github,
       identity.profiles.linkedin,
       identity.profiles.twitter,
@@ -176,6 +180,7 @@ export default function RootLayout({
       '@type': 'Organization',
       name: org.name,
       url: org.url,
+      description: org.description,
     })),
     founder: organizations.map((org) => ({
       '@type': 'Organization',
@@ -183,6 +188,14 @@ export default function RootLayout({
       url: org.url,
     })),
     knowsAbout,
+    alumniOf: education
+      .filter((item) => 'status' in item && item.status === 'Completed')
+      .map((item) => ({
+        '@type': 'EducationalOrganization',
+        name: item.institution,
+        description: item.credential,
+      })),
+    award: hackathonProjects.map((project) => `${project.achievement} — ${project.title}`),
     hasCredential: certifications.map((cert) => ({
       '@type': 'EducationalOccupationalCredential',
       name: cert.name,

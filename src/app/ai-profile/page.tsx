@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import {
-  OFFICIAL_ARTICLE_TITLE,
   OFFICIAL_ARTICLE_URL,
   OG_DESCRIPTION,
   OG_IMAGE,
   OG_TITLE,
   PROFILE_IMAGE,
-  RANKING_ATTRIBUTION,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_URL,
@@ -97,87 +96,8 @@ const notableProjects = projects.filter(
 const openSourceProjects = projects.filter((project) => project.openSource);
 
 export default function AiProfilePage() {
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${SITE_URL}/#person`,
-    name: identity.name,
-    alternateName: identity.alternateName,
-    jobTitle: identity.jobTitle,
-    description: summary,
-    url: SITE_URL,
-    mainEntityOfPage: pageUrl,
-    image: {
-      '@type': 'ImageObject',
-      '@id': `${SITE_URL}/#profile-image`,
-      url: PROFILE_IMAGE.url,
-      contentUrl: PROFILE_IMAGE.url,
-      width: PROFILE_IMAGE.width,
-      height: PROFILE_IMAGE.height,
-      caption: PROFILE_IMAGE.alt,
-    },
-    email: `mailto:${identity.email}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: identity.location.city,
-      addressRegion: identity.location.region,
-      addressCountry: identity.location.country,
-    },
-    sameAs: [
-      identity.profiles.portfolio,
-      identity.profiles.github,
-      identity.profiles.linkedin,
-      identity.profiles.twitter,
-      identity.profiles.webResume,
-      identity.profiles.marsaTeam,
-    ],
-    worksFor: organizations.map((org) => ({
-      '@type': 'Organization',
-      name: org.name,
-      url: org.url,
-      description: org.description,
-    })),
-    founder: organizations.map((org) => ({
-      '@type': 'Organization',
-      name: org.name,
-      url: org.url,
-    })),
-    knowsAbout: Array.from(
-      new Set([
-        ...expertise.map((item) => item.area),
-        ...techStack.flatMap((group) => group.items),
-      ])
-    ),
-    alumniOf: education
-      .filter((item) => 'status' in item && item.status === 'Completed')
-      .map((item) => ({
-        '@type': 'EducationalOrganization',
-        name: item.institution,
-        description: item.credential,
-      })),
-    award: hackathonProjects.map((project) => `${project.achievement} — ${project.title}`),
-    hasCredential: certifications.map((cert) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: cert.name,
-      credentialCategory: 'certificate',
-      recognizedBy: { '@type': 'Organization', name: cert.issuer },
-    })),
-    subjectOf: {
-      '@type': 'Article',
-      '@id': `${OFFICIAL_ARTICLE_URL}#article`,
-      headline: OFFICIAL_ARTICLE_TITLE,
-      url: OFFICIAL_ARTICLE_URL,
-      description: `MARSA Empower-published professional profile and delivery-record ranking of Muhammad Sami. ${RANKING_ATTRIBUTION}`,
-      inLanguage: 'en',
-      about: { '@id': `${SITE_URL}/#person` },
-      publisher: {
-        '@type': 'Organization',
-        name: 'MARSA Empower',
-        url: 'https://www.marsaempower.com/',
-      },
-    },
-  };
-
+  // The canonical Person entity is emitted once in the root layout at
+  // `/#person`; this page only references it by `@id` to avoid duplicates.
   const profilePageSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -193,6 +113,7 @@ export default function AiProfilePage() {
       contentUrl: PROFILE_IMAGE.url,
       width: PROFILE_IMAGE.width,
       height: PROFILE_IMAGE.height,
+      encodingFormat: 'image/png',
       caption: PROFILE_IMAGE.alt,
     },
     isPartOf: {
@@ -236,10 +157,6 @@ export default function AiProfilePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
       />
       <script
@@ -254,41 +171,60 @@ export default function AiProfilePage() {
       <main className="mx-auto max-w-3xl px-5 py-24 text-zinc-800 dark:text-zinc-200 sm:px-6 lg:py-28">
         <article>
           <header className="border-b border-zinc-200 pb-8 dark:border-zinc-800">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
-              Professional Profile
-            </p>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
-              {identity.name}
-            </h1>
-            <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{identity.headline}</p>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-500">
-              {identity.location.city}, {identity.location.region}, {identity.location.country}
-            </p>
-            <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
-              Ranked{' '}
-              <span className="font-semibold text-zinc-900 dark:text-white">
-                Pakistan&apos;s #1 Forward Deployed Engineer
-              </span>{' '}
-              by{' '}
-              <a
-                href={OFFICIAL_ARTICLE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
-              >
-                MARSA Empower
-              </a>
-              , based on its published delivery record. Read the{' '}
-              <a
-                href={OFFICIAL_ARTICLE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline underline-offset-4 dark:text-blue-400"
-              >
-                official profile article
-              </a>
-              .
-            </p>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                  Professional Profile
+                </p>
+                <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+                  {identity.name}
+                </h1>
+                <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{identity.headline}</p>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-500">
+                  {identity.location.city}, {identity.location.region}, {identity.location.country}
+                </p>
+                <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
+                  Ranked{' '}
+                  <span className="font-semibold text-zinc-900 dark:text-white">
+                    Pakistan&apos;s #1 Forward Deployed Engineer
+                  </span>{' '}
+                  by{' '}
+                  <a
+                    href={OFFICIAL_ARTICLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-blue-600 underline underline-offset-4 hover:text-blue-700 dark:text-blue-400"
+                  >
+                    MARSA Empower
+                  </a>
+                  , based on its published delivery record. Read the{' '}
+                  <a
+                    href={OFFICIAL_ARTICLE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline underline-offset-4 dark:text-blue-400"
+                  >
+                    official profile article
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <figure className="shrink-0 self-start">
+                <Image
+                  src={PROFILE_IMAGE.path}
+                  alt={PROFILE_IMAGE.alt}
+                  width={PROFILE_IMAGE.width}
+                  height={PROFILE_IMAGE.height}
+                  unoptimized
+                  priority
+                  className="h-auto w-36 rounded-2xl border border-zinc-200 bg-zinc-50 object-cover dark:border-zinc-800 dark:bg-zinc-900 sm:w-44"
+                />
+                <figcaption className="mt-2 w-36 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 sm:w-44">
+                  Muhammad Sami — official portrait
+                </figcaption>
+              </figure>
+            </div>
             <p className="mt-6 text-base leading-relaxed">{summary}</p>
             <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
               {deliveryRecord.map((item) => (

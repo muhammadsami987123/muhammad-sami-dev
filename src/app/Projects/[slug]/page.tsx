@@ -74,16 +74,12 @@ export default async function ProjectDetailPage({ params }: Props) {
     '@type': 'CreativeWork',
     name: project.title,
     description: project.description,
-    url: `${baseUrl}/projects/${project.slug}`,
+    url: `${baseUrl}/Projects/${project.slug}`,
     image: project.image ? `${baseUrl}${project.image}` : undefined,
     dateCreated: project.year,
-    creator: {
-      '@type': 'Person',
-      name: 'Muhammad Sami',
-      url: baseUrl,
-      sameAs: ['https://github.com/muhammadsami987123', 'https://www.linkedin.com/in/muhammad-sami-3aa6102b8/'],
-      jobTitle: 'Forward Deployed Engineer, AI Agent Engineer, Full-Stack Developer, Founder',
-    },
+    // Reference the single canonical Person entity defined in the root layout
+    // instead of re-declaring a partial, image-less Person per project page.
+    creator: { '@id': `${baseUrl}/#person` },
     programmingLanguage: project.technologies,
     codeRepository: project.repositoryVisibility === 'public' ? project.github : undefined,
   };
